@@ -245,6 +245,8 @@ def build_tag(tag, analyses):
     for report in reports:
         for theme, evidence in report["themeEvidence"].items():
             theme_map[theme].append({"institution": report["institution"], "reportId": report["id"], "title": report["title"], **evidence})
+    for report in reports:
+        report.pop("themeEvidence", None)
     common = []
     for theme, views in theme_map.items():
         institutions = {view["institution"] for view in views}
