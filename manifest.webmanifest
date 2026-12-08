@@ -2,7 +2,7 @@
   "id": "./",
   "name": "年报合集 · 品种阅读面板",
   "short_name": "年报合集",
-  "description": "六家机构年度报告，按品种检索、在线阅读并离线缓存 PDF。",
+  "description": "境内外机构年度报告，按品种检索、在线阅读并离线缓存 PDF。",
   "lang": "zh-CN",
   "start_url": "./index.html",
   "scope": "./",

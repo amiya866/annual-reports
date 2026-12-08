@@ -4,7 +4,7 @@
   const library = window.REPORT_LIBRARY || { reports: [] };
   const reports = library.reports || [];
   const byId = new Map(reports.map(report => [report.id, report]));
-  const institutionOrder = ["国泰君安期货", "中信期货", "金瑞期货", "创元期货", "方正中期期货", "卓创资讯", "本目录报告"];
+  const institutionOrder = ["国泰君安期货", "中信期货", "华泰期货", "金瑞期货", "创元期货", "方正中期期货", "卓创资讯", "高盛", "摩根大通", "摩根士丹利", "瑞银", "花旗", "本目录报告"];
   const categoryOrder = ["有色与贵金属", "黑色与建材", "能源与化工", "农产品与纸浆", "新能源与电力", "航运", "宏观与金融", "策略与其他"];
   const storageKeys = { favorites: "annual-library-favorites", recent: "annual-library-recent", view: "annual-library-view" };
   const state = { query: "", institution: "all", year: "all", category: "all", tag: "all", special: "all", sort: "relevance", view: localStorage.getItem(storageKeys.view) || "grid", tagQuery: "" };
@@ -135,8 +135,17 @@
     $("#allCount").textContent = reports.length;
     $("#favoriteCount").textContent = favorites.size;
     $("#recentCount").textContent = recent.length;
-    $("#nickelCount").textContent = reports.filter(report => report.tags.includes("镍")).length;
-    $("#stainlessCount").textContent = reports.filter(report => report.tags.includes("不锈钢")).length;
+    const excluded = new Set(["大宗商品", "商品配置策略", "资产配置", "宏观", "海外宏观", "金融期货", "金融期权", "金融工程", "FOF", "量化策略", "综合研究", "其他", "贸易流向", "风险管理", "港美股", "新能源", "传统能源", "碳中和", "AI算力", "电力", "储能", "光伏", "新能源车", "股指", "国债", "汇率", "集运指数（欧线）", "大宗贸易", "黑色金属", "贵金属", "油脂", "饲料", "养殖"]);
+    const counts = new Map();
+    reports.forEach(report => report.tags.forEach(tag => {
+      if (!excluded.has(tag)) counts.set(tag, (counts.get(tag) || 0) + 1);
+    }));
+    const collator = new Intl.Collator("zh-CN");
+    const popular = [...counts.entries()].sort((a, b) => b[1] - a[1] || collator.compare(a[0], b[0])).slice(0, 4);
+    $("#focusLinks").innerHTML = popular.map(([tag, count]) => {
+      const category = reports.find(report => report.tags.includes(tag))?.category || "all";
+      return `<button data-focus-tag="${escapeHtml(tag)}" data-focus-category="${escapeHtml(category)}"><span class="metal-dot"></span>${escapeHtml(tag)}<span>${count}</span></button>`;
+    }).join("");
   }
 
   function renderNavigation() {
@@ -514,7 +523,7 @@
     const quick = event.target.closest("[data-special]");
     if (quick) { setSpecial(quick.dataset.special); return; }
     const focus = event.target.closest("[data-focus-tag]");
-    if (focus) { selectTag(focus.dataset.focusTag, "有色与贵金属"); return; }
+    if (focus) { selectTag(focus.dataset.focusTag, focus.dataset.focusCategory); return; }
     const favorite = event.target.closest("[data-favorite]");
     if (favorite) { event.stopPropagation(); toggleFavorite(favorite.dataset.favorite); return; }
     const cardTag = event.target.closest("[data-card-tag]");

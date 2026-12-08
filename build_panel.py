@@ -23,6 +23,8 @@ ARCHIVES = [
     ("方正年报2026-11-30(1).zip", "方正中期期货", "2027年报"),
     ("中信期货2027年度策略报告合集.zip", "中信期货", "2027年报"),
     ("卓创2026年年报(1)(1)(1).zip", "卓创资讯", "2026—2027年报"),
+    ("2027 Commodities Outlook.zip", "海外投行", "2027年报"),
+    ("华泰期货年报20261206.zip", "华泰期货", "2027年报"),
 ]
 
 WINRAR_CANDIDATES = [
@@ -32,27 +34,45 @@ WINRAR_CANDIDATES = [
 ]
 
 RULES = [
+    (r"Base & Precious Metals", ["铜", "铝", "锌", "铅", "镍", "锡", "贵金属", "黄金", "白银"]),
+    (r"Cross-Commodity|Commodities Derivatives", ["大宗商品", "商品配置策略"]),
+    (r"Not Goldilocks for Gold", ["黄金", "贵金属"]),
+    (r"PRECIOUS|Precious Metals", ["贵金属", "黄金", "白银", "铂金", "钯金"]),
+    (r"NATURAL GAS", ["天然气"]),
+    (r"OIL ANALYST|Oil Outlook|Oil Manual", ["原油"]),
+    (r"华泰期货饲料板块", ["豆粕", "菜粕", "饲料"]),
+    (r"华泰期货油料", ["大豆", "花生"]),
+    (r"华泰期货养殖板块", ["生猪", "养殖"]),
+    (r"华泰期货氯碱", ["烧碱", "PVC"]),
+    (r"华泰期货聚酯产业链", ["PX", "PTA", "MEG", "短纤", "瓶片"]),
+    (r"华泰期货铁合金", ["硅铁", "锰硅"]),
+    (r"华泰期货量化", ["量化策略"]),
+    (r"华泰期货商品策略", ["商品配置策略"]),
+    (r"华泰期货外汇", ["汇率"]),
+    (r"华泰期货股指", ["股指"]),
+    (r"华泰期货国债", ["国债"]),
+    (r"周度研究精汇", ["综合研究"]),
     (r"镍\s*[&、和与]?\s*不锈钢", ["镍", "不锈钢"]),
     (r"工业硅\s*[、和与]?\s*多晶硅", ["工业硅", "多晶硅"]),
     (r"铝\s*[、&]\s*氧化铝\s*[、&]\s*(?:铸造)?铝合金|氧化铝&铝&铝合金|铝产业链", ["铝", "氧化铝", "铝合金"]),
-    (r"碳酸锂\s*[、和与]\s*氢氧化锂", ["碳酸锂", "氢氧化锂"]),
+    (r"碳酸锂\s*[、和与]?\s*氢氧化锂", ["碳酸锂", "氢氧化锂"]),
     (r"黄金\s*[&、和与]\s*白银", ["黄金", "白银", "贵金属"]),
     (r"铂\s*[、和与]\s*钯|铂金钯金", ["铂金", "钯金"]),
-    (r"焦煤\s*[、和与]\s*焦炭|双焦", ["焦煤", "焦炭"]),
+    (r"焦煤\s*[、和与]?\s*焦炭|双焦", ["焦煤", "焦炭"]),
     (r"螺纹钢\s*[、和与]\s*热轧卷板", ["螺纹钢", "热轧卷板"]),
     (r"硅铁\s*[、和与]\s*锰硅", ["硅铁", "锰硅"]),
     (r"玻璃\s*[、和与]?\s*纯碱", ["玻璃", "纯碱"]),
     (r"对二甲苯\s*[、和与]\s*PTA\s*[、和与]\s*MEG\s*[、和与]\s*短纤\s*[、和与]\s*瓶片", ["PX", "PTA", "MEG", "短纤", "瓶片"]),
     (r"PX\s*(?:及|[-—])\s*PTA|PX-PTA", ["PX", "PTA"]),
     (r"PX-TA-EG-PF-PR", ["PX", "PTA", "MEG", "短纤", "瓶片"]),
-    (r"纯苯\s*[、和与]\s*苯乙烯|纯苯和苯乙烯", ["纯苯", "苯乙烯"]),
+    (r"纯苯\s*[、和与]?\s*苯乙烯|纯苯和苯乙烯", ["纯苯", "苯乙烯"]),
     (r"燃料油\s*[、和与]\s*低硫燃料油|燃油\s*[、和与]\s*低硫燃油", ["燃料油", "低硫燃料油"]),
     (r"LLDPE\s*[、和与]\s*PP", ["LLDPE", "PP"]),
     (r"塑料\s*[、和与]\s*PP\s*[、和与]\s*丙烯", ["LLDPE", "PP", "丙烯"]),
     (r"LPG\s*[、和与]\s*丙烯", ["LPG", "丙烯"]),
     (r"豆粕\s*[、和与]\s*菜粕", ["豆粕", "菜粕"]),
     (r"纸浆\s*[、和与]?\s*(?:胶版印刷纸|双胶纸)", ["纸浆", "双胶纸"]),
-    (r"集运指数|欧线集运|金融欧线|航运（集运）", ["集运指数（欧线）"]),
+    (r"集运指数|欧线集运|金融欧线|航运（集运）|华泰期货航运", ["集运指数（欧线）"]),
     (r"固定收益（国债）|金融国债", ["国债"]),
     (r"固定收益（汇率）", ["汇率"]),
     (r"权益及期权策略（股指）|金融股指|_\[期指\]", ["股指"]),
@@ -120,16 +140,16 @@ RULES = [
     (r"乙烷", ["乙烷"]),
     (r"石脑油", ["石脑油"]),
     (r"溶剂油", ["溶剂油"]),
-    (r"MTBE", ["MTBE"]),
-    (r"SBS", ["SBS"]),
+    (r"(?<![A-Za-z])MTBE(?![A-Za-z])", ["MTBE"]),
+    (r"(?<![A-Za-z])SBS(?![A-Za-z])", ["SBS"]),
     (r"丙烯", ["丙烯"]),
     (r"聚烯烃", ["LLDPE", "PP"]),
-    (r"LLDPE", ["LLDPE"]),
-    (r"PP", ["PP"]),
-    (r"PVC", ["PVC"]),
-    (r"PTA", ["PTA"]),
-    (r"PX", ["PX"]),
-    (r"MEG", ["MEG"]),
+    (r"(?<![A-Za-z])LLDPE(?![A-Za-z])", ["LLDPE"]),
+    (r"(?<![A-Za-z])PP(?![A-Za-z])", ["PP"]),
+    (r"(?<![A-Za-z])PVC(?![A-Za-z])", ["PVC"]),
+    (r"(?<![A-Za-z])PTA(?![A-Za-z])", ["PTA"]),
+    (r"(?<![A-Za-z])PX(?![A-Za-z])", ["PX"]),
+    (r"(?<![A-Za-z])MEG(?![A-Za-z])", ["MEG"]),
     (r"短纤", ["短纤"]),
     (r"瓶片", ["瓶片"]),
     (r"纯苯", ["纯苯"]),
@@ -179,12 +199,45 @@ CATEGORY_TAGS = {
     "有色与贵金属": {"镍", "不锈钢", "铜", "铝", "氧化铝", "铝合金", "锌", "铅", "锡", "碳酸锂", "氢氧化锂", "钴", "工业硅", "多晶硅", "贵金属", "黄金", "白银", "铂金", "钯金"},
     "黑色与建材": {"黑色金属", "钢材", "螺纹钢", "热轧卷板", "铁矿石", "焦煤", "焦炭", "动力煤", "玻璃", "纯碱", "硅铁", "锰硅"},
     "能源与化工": {"传统能源", "原油", "燃料油", "低硫燃料油", "沥青", "LPG", "天然气", "煤炭", "乙烷", "石脑油", "溶剂油", "MTBE", "SBS", "丙烯", "LLDPE", "PP", "PVC", "PX", "PTA", "MEG", "短纤", "瓶片", "纯苯", "苯乙烯", "甲醇", "尿素", "烧碱", "橡胶", "天然橡胶", "合成橡胶", "聚醚多元醇", "脂肪醇", "表面活性剂", "高α烯烃", "增塑剂", "润滑油基础油", "烷基化油", "烯烃碳四深加工"},
-    "农产品与纸浆": {"油脂", "棕榈油", "葵油", "大豆", "豆粕", "豆油", "菜粕", "菜油", "玉米", "棉花", "白糖", "生猪", "鸡蛋", "苹果", "红枣", "花生", "纸浆", "双胶纸", "瓦楞纸", "原木"},
+    "农产品与纸浆": {"油脂", "棕榈油", "葵油", "大豆", "豆粕", "豆油", "菜粕", "菜油", "玉米", "棉花", "白糖", "生猪", "鸡蛋", "苹果", "红枣", "花生", "饲料", "养殖", "纸浆", "双胶纸", "瓦楞纸", "原木"},
     "新能源与电力": {"新能源", "储能", "光伏", "新能源车", "电力", "碳中和", "AI算力"},
     "航运": {"集运指数（欧线）", "大宗贸易"},
     "宏观与金融": {"宏观", "海外宏观", "股指", "国债", "汇率", "金融期货", "金融期权", "金融工程", "FOF", "港美股"},
-    "策略与其他": {"商品配置策略", "资产配置", "贸易流向", "风险管理", "其他"},
+    "策略与其他": {"大宗商品", "商品配置策略", "资产配置", "贸易流向", "风险管理", "量化策略", "综合研究", "其他"},
 }
+
+
+def is_junk(member_name: str) -> bool:
+    normalized = member_name.replace("\\", "/")
+    name = PurePosixPath(normalized).name
+    return normalized.startswith("__MACOSX/") or "/__MACOSX/" in normalized or name.startswith("._") or name == ".DS_Store"
+
+
+def zip_member_name(member) -> str:
+    if member.flag_bits & 0x800:
+        return member.filename
+    try:
+        raw = member.filename.encode("cp437")
+    except UnicodeEncodeError:
+        return member.filename
+    candidates = []
+    for encoding in ("utf-8", "gbk"):
+        try:
+            decoded = raw.decode(encoding)
+            candidates.append(decoded)
+            try:
+                candidates.append(decoded.encode("gbk").decode("utf-8"))
+            except (UnicodeEncodeError, UnicodeDecodeError):
+                pass
+        except UnicodeDecodeError:
+            pass
+    for candidate in candidates:
+        if "华泰期货" in candidate or "周度研究精汇" in candidate:
+            return candidate
+    try:
+        return raw.decode("gbk")
+    except UnicodeDecodeError:
+        return member.filename
 
 
 def extract_archives() -> None:
@@ -203,7 +256,7 @@ def extract_archives() -> None:
         if archive.suffix.lower() == ".rar":
             with rarfile.RarFile(archive) as rf:
                 for member in rf.infolist():
-                    if member.isdir():
+                    if member.isdir() or is_junk(member.filename):
                         continue
                     target = safe_target(destination, member.filename)
                     target.parent.mkdir(parents=True, exist_ok=True)
@@ -214,14 +267,9 @@ def extract_archives() -> None:
             import zipfile
             with zipfile.ZipFile(archive) as zf:
                 for member in zf.infolist():
-                    if member.is_dir():
+                    if member.is_dir() or is_junk(member.filename):
                         continue
-                    member_name = member.filename
-                    if not member.flag_bits & 0x800:
-                        try:
-                            member_name = member.filename.encode("cp437").decode("gbk")
-                        except (UnicodeEncodeError, UnicodeDecodeError):
-                            pass
+                    member_name = zip_member_name(member)
                     target = safe_target(destination, member_name)
                     target.parent.mkdir(parents=True, exist_ok=True)
                     with zf.open(member) as src, target.open("wb") as dst:
@@ -257,7 +305,26 @@ def clean_title(path: Path, institution: str) -> tuple[str, str]:
         match = re.search(r"】(.*?)(?:——|$)", stem)
         if match:
             return match.group(1), authors
+    if institution == "华泰期货":
+        match = re.search(r"(?:年报|年度报告)20\d{6}[：_](.*)$", stem)
+        if match:
+            return match.group(1), authors
+    if re.match(r"(?:GS|JPM|MS|UBS|Citi)_\d{6}_", stem):
+        return re.sub(r"^(?:GS|JPM|MS|UBS|Citi)_\d{6}_", "", stem), authors
     return stem, authors
+
+
+def overseas_institution(stem: str) -> str:
+    prefix = stem.split("_", 1)[0]
+    return {"GS": "高盛", "JPM": "摩根大通", "MS": "摩根士丹利", "UBS": "瑞银", "Citi": "花旗"}.get(prefix, "海外投行")
+
+
+def overseas_year(stem: str) -> str:
+    if "2026 Outlook" in stem:
+        return "2026年报"
+    if "202728" in stem or "2027 2028" in stem:
+        return "2027—2028展望"
+    return "2027年报"
 
 
 def classify(text: str) -> list[str]:
@@ -279,10 +346,13 @@ def category_for(tags: list[str]) -> str:
 
 def publication_date(stem: str) -> str:
     matches = re.findall(r"20\d{6}", stem)
-    if not matches:
-        return ""
-    value = matches[-1]
-    return f"{value[:4]}-{value[4:6]}-{value[6:]}"
+    if matches:
+        value = matches[-1]
+        return f"{value[:4]}-{value[4:6]}-{value[6:]}"
+    short = re.match(r"(?:GS|JPM|MS|UBS|Citi)_(\d{2})(\d{2})(\d{2})_", stem)
+    if short:
+        return f"20{short.group(1)}-{short.group(2)}-{short.group(3)}"
+    return ""
 
 
 def make_cover(pdf: Path, target: Path) -> tuple[int, bool]:
@@ -308,7 +378,9 @@ def build_catalog() -> list[dict]:
     sources: list[tuple[Path, str, str, str]] = []
     for archive_name, institution, year in ARCHIVES:
         for pdf in sorted((REPORTS / institution).rglob("*.pdf")):
-            sources.append((pdf, institution, year, archive_name))
+            display_institution = overseas_institution(pdf.stem) if institution == "海外投行" else institution
+            report_year = overseas_year(pdf.stem) if institution == "海外投行" else year
+            sources.append((pdf, display_institution, report_year, archive_name))
     for pdf in sorted(ROOT.glob("*.pdf")):
         sources.append((pdf, "本目录报告", "2026—2027年报", "目录原有 PDF"))
 
@@ -361,7 +433,8 @@ def main() -> None:
         if cover_file.name not in used_covers:
             cover_file.unlink()
     print(f"目录完成：{len(records)} 份报告，其中合集 {payload['archiveReportCount']} 份")
-    print(f"机构：{json.dumps({name: sum(r['institution'] == name for r in records) for _, name, _ in ARCHIVES}, ensure_ascii=False)}")
+    actual_institutions = sorted({r["institution"] for r in records})
+    print(f"机构：{json.dumps({name: sum(r['institution'] == name for r in records) for name in actual_institutions}, ensure_ascii=False)}")
     print(f"本目录报告：{sum(r['institution'] == '本目录报告' for r in records)}")
     print(f"无法读取页数：{sum(not r['pages'] for r in records)}")
     others = [r["fileName"] for r in records if r["tags"] == ["其他"]]

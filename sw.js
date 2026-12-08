@@ -1,4 +1,4 @@
-const STATIC_CACHE = "annual-reports-static-v1";
+const STATIC_CACHE = "annual-reports-static-v2";
 const PDF_CACHE = "annual-reports-pdf-v1";
 const COVER_CACHE = "annual-reports-covers-v1";
 const STATIC_FILES = ["", "index.html", "styles.css", "app.js", "catalog.js", "manifest.webmanifest", "assets/icon-192.png", "assets/icon-512.png"].map(path => new URL(path, self.registration.scope).toString());
