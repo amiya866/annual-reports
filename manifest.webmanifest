@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "年报合集 · 品种阅读面板",
+  "short_name": "年报合集",
+  "description": "六家机构年度报告，按品种检索、在线阅读并离线缓存 PDF。",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f2ee",
+  "theme_color": "#152c33",
+  "icons": [
+    {"src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

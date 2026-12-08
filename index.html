@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#152c33">
+  <meta name="description" content="六家期货与研究机构年报合集，按品种检索并在线阅读 PDF，支持离线缓存。">
+  <title>年报合集 · 品种阅读面板</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="svg-defs" aria-hidden="true">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H11v18H6.5A2.5 2.5 0 0 0 4 22Z"></path><path d="M20 4.5A2.5 2.5 0 0 0 17.5 2H13v18h4.5A2.5 2.5 0 0 1 20 22Z"></path></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8"></path><path d="M5 10v10h14V10M9 20v-6h6v6"></path></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z"></path></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12"></path><circle cx="4" cy="6" r="1"></circle><circle cx="4" cy="12" r="1"></circle><circle cx="4" cy="18" r="1"></circle></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"></path><path d="M18 13v6H5V6h6"></path></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"></path></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"></path></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"></path></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8Z"></path></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 2h8l4 4v16H6Z"></path><path d="M14 2v5h5M9 12h6M9 16h6"></path></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7 9 5 5 5-5"></path></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v12H3Z"></path></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"></path></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"></path></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"></path></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V3h6v4M6 7l1 14h10l1-14M10 11v6M14 11v6"></path></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="品种导航">
+      <div class="brand">
+        <div class="brand-mark"><svg class="icon"><use href="#i-book"></use></svg></div>
+        <div><strong>年报合集</strong><span>ANNUAL RESEARCH LIBRARY</span></div>
+        <button class="icon-button sidebar-close" id="sidebarClose" aria-label="关闭导航"><svg class="icon"><use href="#i-close"></use></svg></button>
+      </div>
+
+      <div class="quick-nav">
+        <button class="quick-link active" data-special="all"><svg class="icon"><use href="#i-home"></use></svg><span>全部报告</span><b id="allCount">0</b></button>
+        <button class="quick-link" data-special="favorites"><svg class="icon"><use href="#i-star"></use></svg><span>我的收藏</span><b id="favoriteCount">0</b></button>
+        <button class="quick-link" data-special="recent"><svg class="icon"><use href="#i-clock"></use></svg><span>最近阅读</span><b id="recentCount">0</b></button>
+      </div>
+
+      <div class="focus-block">
+        <div class="section-kicker">重点品种</div>
+        <div class="focus-links">
+          <button data-focus-tag="镍"><span class="metal-dot nickel"></span>镍<span id="nickelCount"></span></button>
+          <button data-focus-tag="不锈钢"><span class="metal-dot steel"></span>不锈钢<span id="stainlessCount"></span></button>
+        </div>
+      </div>
+
+      <div class="side-heading"><span>按品种查找</span><span id="tagTotal"></span></div>
+      <label class="tag-search"><svg class="icon"><use href="#i-search"></use></svg><input id="tagSearch" type="search" placeholder="筛选品种导航" autocomplete="off"></label>
+      <nav class="category-nav" id="categoryNav"></nav>
+      <div class="sidebar-foot"><span class="status-dot"></span>本地报告库 · 离线可用</div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="mobileMenu" aria-label="打开导航"><svg class="icon"><use href="#i-menu"></use></svg></button>
+        <label class="global-search">
+          <svg class="icon"><use href="#i-search"></use></svg>
+          <input id="searchInput" type="search" placeholder="搜索报告标题、品种、机构或作者…" autocomplete="off">
+          <kbd>Ctrl K</kbd>
+        </label>
+        <div class="top-selects">
+          <button class="offline-button" id="cacheManagerButton" title="PDF 离线缓存"><svg class="icon"><use href="#i-database"></use></svg><span id="cacheButtonText">离线缓存</span></button>
+          <label><span class="sr-only">机构</span><select id="institutionSelect"><option value="all">全部机构</option></select></label>
+          <label><span class="sr-only">年份</span><select id="yearSelect"><option value="all">全部年份</option></select></label>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="library-head">
+          <div>
+            <div class="eyebrow">2026—2027 · FUTURES ANNUAL REPORTS</div>
+            <h1>把年度报告，放回品种框架里。</h1>
+            <p>按品种汇集六家机构研究，点击报告即可阅读原始 PDF。</p>
+          </div>
+          <div class="library-stats">
+            <div><strong id="statReports">—</strong><span>报告</span></div>
+            <div><strong id="statInstitutions">—</strong><span>机构</span></div>
+            <div><strong id="statTags">—</strong><span>品种</span></div>
+            <div><strong id="statPages">—</strong><span>页数</span></div>
+          </div>
+        </section>
+
+        <section class="results-panel">
+          <div class="results-toolbar">
+            <div class="results-title"><span id="resultsOverline">报告库</span><h2 id="resultsTitle">全部报告</h2><span class="result-count" id="resultCount">0 份</span></div>
+            <div class="toolbar-actions">
+              <label class="sort-label">排序<select id="sortSelect"><option value="relevance">默认排序</option><option value="date">发布日期</option><option value="institution">机构</option><option value="title">标题</option><option value="pages">页数</option></select></label>
+              <div class="view-toggle" role="group" aria-label="视图切换">
+                <button id="gridView" class="active" aria-label="卡片视图" title="卡片视图"><svg class="icon"><use href="#i-grid"></use></svg></button>
+                <button id="listView" aria-label="列表视图" title="列表视图"><svg class="icon"><use href="#i-list"></use></svg></button>
+              </div>
+            </div>
+          </div>
+          <div class="active-filters" id="activeFilters"></div>
+          <div class="report-grid" id="reportGrid"></div>
+          <div class="empty-state" id="emptyState" hidden>
+            <svg class="icon"><use href="#i-search"></use></svg>
+            <h3>没有找到匹配的报告</h3>
+            <p>试试减少关键词，或清除机构、年份和品种筛选。</p>
+            <button id="emptyReset">清除全部筛选</button>
+          </div>
+        </section>
+        <footer class="page-footer">原始报告版权归各发布机构所有 · 本面板仅用于本地资料整理与检索</footer>
+      </div>
+    </main>
+  </div>
+
+  <div class="reader-modal" id="readerModal" role="dialog" aria-modal="true" aria-label="PDF 阅读器" hidden>
+    <div class="reader-topbar">
+      <div class="reader-heading"><span id="readerInstitution"></span><strong id="readerTitle">报告阅读</strong></div>
+      <div class="reader-actions">
+        <button class="reader-nav" id="readerPrev" title="上一份"><svg class="icon"><use href="#i-left"></use></svg><span>上一份</span></button>
+        <button class="reader-nav" id="readerNext" title="下一份"><span>下一份</span><svg class="icon"><use href="#i-right"></use></svg></button>
+        <button class="reader-cache" id="readerCache" title="缓存 PDF 供离线阅读"><svg class="icon"><use href="#i-download"></use></svg><span>缓存</span></button>
+        <button class="reader-favorite" id="readerFavorite" title="收藏"><svg class="icon"><use href="#i-star"></use></svg></button>
+        <a class="reader-open" id="readerExternal" target="_blank" rel="noopener"><svg class="icon"><use href="#i-external"></use></svg><span>新窗口打开</span></a>
+        <button class="reader-close" id="readerClose" aria-label="关闭阅读器"><svg class="icon"><use href="#i-close"></use></svg></button>
+      </div>
+    </div>
+    <div class="reader-meta" id="readerMeta"></div>
+    <iframe id="readerFrame" title="PDF 正文" src="about:blank"></iframe>
+    <div class="reader-position" id="readerPosition"></div>
+  </div>
+
+  <div class="cache-modal" id="cacheModal" role="dialog" aria-modal="true" aria-label="离线缓存管理" hidden>
+    <div class="cache-dialog">
+      <div class="cache-dialog-head"><div><span>OFFLINE LIBRARY</span><h2>PDF 离线缓存</h2></div><button class="icon-button" id="cacheModalClose" aria-label="关闭"><svg class="icon"><use href="#i-close"></use></svg></button></div>
+      <div class="cache-summary"><div><strong id="cachedReportCount">0</strong><span>已缓存报告</span></div><div><strong id="cachedReportSize">0 MB</strong><span>报告文件大小</span></div><div><strong id="storageEstimate">—</strong><span>浏览器存储用量</span></div></div>
+      <p class="cache-description">在线打开报告后会自动缓存。缓存完成后，即使断网也能从“全部报告”中打开原 PDF；收藏和最近阅读也会保留。</p>
+      <div class="cache-progress" id="cacheProgress" hidden><div><span id="cacheProgressText">准备缓存</span><b id="cacheProgressCount"></b></div><div class="progress-track"><span id="cacheProgressBar"></span></div></div>
+      <div class="cache-dialog-actions"><button class="cache-primary" id="cacheFiltered"><svg class="icon"><use href="#i-download"></use></svg><span>缓存当前筛选结果</span></button><button class="cache-clear" id="clearPdfCache"><svg class="icon"><use href="#i-trash"></use></svg><span>清空 PDF 缓存</span></button></div>
+      <div class="cache-note" id="cacheNote">缓存只保存在当前浏览器中，不会上传个人阅读记录。批量下载时请留意网络流量。</div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="catalog.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
