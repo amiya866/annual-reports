@@ -1,7 +1,7 @@
-const STATIC_CACHE = "annual-reports-static-v2";
+const STATIC_CACHE = "annual-reports-static-v3";
 const PDF_CACHE = "annual-reports-pdf-v1";
 const COVER_CACHE = "annual-reports-covers-v1";
-const STATIC_FILES = ["", "index.html", "styles.css", "app.js", "catalog.js", "manifest.webmanifest", "assets/icon-192.png", "assets/icon-512.png"].map(path => new URL(path, self.registration.scope).toString());
+const STATIC_FILES = ["", "index.html", "styles.css", "app.js", "catalog.js", "outlooks.html", "outlooks.css", "outlooks.js", "outlooks_data.js", "manifest.webmanifest", "assets/icon-192.png", "assets/icon-512.png"].map(path => new URL(path, self.registration.scope).toString());
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(STATIC_CACHE).then(cache => cache.addAll(STATIC_FILES)).then(() => self.skipWaiting()));

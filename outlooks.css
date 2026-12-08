@@ -1,0 +1,79 @@
+.outlook-sidebar .quick-link.active{background:#27434a;color:#fff}
+.outlook-side-intro{margin:3px 25px 22px;color:#728b91;font-family:"Songti SC","SimSun",serif;font-size:12px;line-height:1.9;letter-spacing:1px}
+.library-return{display:flex;align-items:center;gap:7px;border:1px solid #d9c8b9;background:#f4e9df;color:#925b34;border-radius:5px;padding:9px 12px;font-size:11px}
+.library-return .icon{width:15px;height:15px}
+.outlook-wrap{max-width:1600px}
+.direction-legend{display:flex;gap:6px;align-items:center}
+.stance-chip{display:inline-flex;align-items:center;justify-content:center;border-radius:12px;padding:3px 7px;font-size:9px;white-space:nowrap;font-weight:500}
+.stance-chip.bullish{background:#e5efe8;color:#3e6e54}
+.stance-chip.bearish{background:#f4e5e1;color:#975444}
+.stance-chip.mixed{background:#eceff0;color:#62747b}
+.stance-chip.neutral{background:#eceff0;color:#62747b}
+.outlook-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:14px}
+.outlook-card{border:1px solid #e0e2dc;background:#fff;border-radius:7px;padding:17px 17px 15px;cursor:pointer;transition:.18s;position:relative;overflow:hidden}
+.outlook-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:#a5b2ae}
+.outlook-card.has-split:before{background:#ba784c}
+.outlook-card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#c9c7bd}
+.outlook-card-category{font-size:9px;color:var(--copper);letter-spacing:.6px;margin-bottom:6px}
+.outlook-card-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.outlook-card h3{font-size:21px;font-family:"Songti SC","SimSun",serif;margin:0;color:#223a40}
+.outlook-card-count{font-size:9px;color:#899295;white-space:nowrap}
+.outlook-card-themes{min-height:34px;margin:11px 0 12px;color:#66767a;font-size:11px;line-height:1.6}
+.outlook-card-themes span{display:inline-block;background:#f1f3ef;border-radius:3px;padding:3px 6px;margin:0 4px 4px 0;color:#61726c;font-size:9px}
+.outlook-card-bottom{border-top:1px solid #eff0eb;padding-top:10px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.outlook-card-bottom a{margin-left:auto;color:var(--copper);font-size:9px;display:flex;align-items:center;gap:3px}
+.outlook-card-bottom .icon{width:11px;height:11px}
+.back-overview{display:flex;align-items:center;gap:5px;border:0;background:transparent;color:#7a888b;font-size:11px;padding:0;margin:0 0 18px}
+.back-overview .icon{width:14px;height:14px}
+.detail-hero{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;border-bottom:1px solid #dcded8;padding:0 0 22px;margin-bottom:22px}
+.detail-hero .eyebrow{margin-bottom:8px}
+.detail-hero h2{font-family:"Songti SC","SimSun",serif;font-size:34px;margin:0 0 8px;color:#1d353b}
+.detail-hero p{margin:0;color:#849094;font-size:11px}
+.detail-directions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.detail-note{background:#e9eeea;border-left:3px solid #7a9b89;color:#5e7068;font-size:10px;line-height:1.7;padding:11px 14px;margin-bottom:25px}
+.outlook-section{margin:0 0 30px}
+.outlook-section-heading{display:flex;align-items:center;gap:10px;margin-bottom:13px}
+.outlook-section-heading .icon{width:17px;height:17px;color:var(--copper)}
+.outlook-section-heading h3{font-size:17px;margin:0;color:#293e43}
+.outlook-section-heading span{font-size:9px;color:#939b9d}
+.contradiction-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.contradiction-card{background:#fff;border:1px solid #e0e2dc;border-radius:6px;padding:15px 16px}
+.contradiction-card h4{font-size:13px;margin:0 0 9px;color:#314a50;display:flex;justify-content:space-between;gap:10px}
+.contradiction-card h4 span{font-size:9px;color:#9a7c64;font-weight:400;white-space:nowrap}
+.contradiction-card p{font-size:11px;line-height:1.75;color:#69787c;margin:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+.contradiction-card a{display:inline-flex;align-items:center;gap:4px;margin-top:9px;color:var(--copper);font-size:9px}
+.contradiction-card a .icon{width:11px;height:11px}
+.disagreement-block{background:#fff;border:1px solid #e0e2dc;border-radius:7px;margin-bottom:12px;overflow:hidden}
+.disagreement-title{background:#f0f1ed;padding:11px 15px;font-size:12px;font-weight:600;color:#3b4e53}
+.disagreement-sides{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.disagreement-side{padding:14px 15px;border-left:1px solid #eceee8}
+.disagreement-side:first-child{border-left:0}
+.disagreement-side>.stance-chip{margin-bottom:10px}
+.disagreement-view{margin:0 0 11px}
+.disagreement-view:last-child{margin-bottom:0}
+.disagreement-view a{font-size:10px;color:#47636b;font-weight:600}
+.disagreement-view a:hover{color:var(--copper)}
+.disagreement-view p{font-size:10px;line-height:1.7;color:#7a8588;margin:5px 0 0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.report-view-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.report-view-card{background:#fff;border:1px solid #e0e2dc;border-radius:7px;padding:16px 17px;display:flex;flex-direction:column;min-width:0}
+.report-view-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+.report-view-institution{font-size:10px;color:#526d66;font-weight:600}
+.report-view-title{font-size:13px;line-height:1.55;color:#293e43;margin:0 0 10px;font-weight:650}
+.report-view-summary{font-size:11px;line-height:1.8;color:#6b797d;margin:0 0 12px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden}
+.report-view-outlook{background:#f5f3ee;border-left:2px solid #c18b5d;padding:9px 10px;font-size:10px;line-height:1.7;color:#77695e;margin-bottom:11px}
+.report-view-outlook b{display:block;color:#9b6d43;font-size:9px;margin-bottom:3px;font-weight:500}
+.report-view-themes{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:12px}
+.report-view-themes span{font-size:8px;background:#eef2ee;color:#687b72;padding:3px 5px;border-radius:3px}
+.report-view-link{display:inline-flex;align-items:center;gap:4px;color:var(--copper);font-size:10px;margin-top:auto;padding-top:10px;border-top:1px solid #eff0eb}
+.report-view-link .icon{width:12px;height:12px}
+.consensus-list{display:grid;gap:10px}
+.consensus-card{background:#fff;border:1px solid #e0e2dc;border-radius:6px;padding:14px 16px}
+.consensus-card h4{font-size:12px;margin:0 0 5px;color:#314a50}
+.consensus-card>span{font-size:9px;color:#8c9898}
+.consensus-evidence{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:11px}
+.consensus-evidence>div{border-top:1px solid #eceee8;padding-top:8px}
+.consensus-evidence a{font-size:9px;color:var(--copper)}
+.consensus-evidence p{font-size:10px;line-height:1.7;color:#748084;margin:5px 0 0}
+.section-empty{border:1px dashed #d7dad3;border-radius:6px;color:#899295;font-size:11px;padding:18px;text-align:center;background:rgba(255,255,255,.45)}
+@media(max-width:1100px){.report-view-grid{grid-template-columns:1fr}.contradiction-grid{grid-template-columns:1fr}.detail-hero h2{font-size:29px}.library-return span{display:none}}
+@media(max-width:650px){.outlook-head{display:block}.outlook-grid{grid-template-columns:1fr}.direction-legend{display:none}.detail-hero{display:block}.detail-directions{justify-content:flex-start;margin-top:13px}.detail-hero h2{font-size:28px}.contradiction-grid,.report-view-grid,.consensus-evidence{grid-template-columns:1fr}.disagreement-sides{display:block}.disagreement-side{border-left:0;border-top:1px solid #eceee8}.disagreement-side:first-child{border-top:0}.library-return{padding:8px}.outlook-section{margin-bottom:24px}.report-view-summary{-webkit-line-clamp:8}}

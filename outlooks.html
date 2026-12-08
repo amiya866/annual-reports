@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#152c33">
+  <meta name="description" content="按品种汇总境内外机构年报观点，对照共识、分歧与主要矛盾，并跳转原始 PDF。">
+  <title>品种观点汇总 · 年报合集</title>
+  <link rel="icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="outlooks.css">
+</head>
+<body>
+  <svg class="svg-defs" aria-hidden="true">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H11v18H6.5A2.5 2.5 0 0 0 4 22Z"></path><path d="M20 4.5A2.5 2.5 0 0 0 17.5 2H13v18h4.5A2.5 2.5 0 0 1 20 22Z"></path></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8"></path><path d="M5 10v10h14V10M9 20v-6h6v6"></path></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"></path></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"></path></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"></path></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7 9 5 5 5-5"></path></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 2h8l4 4v16H6Z"></path><path d="M14 2v5h5M9 12h6M9 16h6"></path></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"></path><path d="M18 13v6H5V6h6"></path></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5Z"></path><path d="m3 12 9 5 9-5M3 16l9 5 9-5"></path></symbol>
+    <symbol id="i-split" viewBox="0 0 24 24"><path d="M4 4v5c0 2 2 3 4 3h12M16 8l4 4-4 4M4 20v-3c0-2 2-3 4-3h4"></path></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <aside class="sidebar outlook-sidebar" id="sidebar" aria-label="品种观点导航">
+      <div class="brand">
+        <div class="brand-mark"><svg class="icon"><use href="#i-layers"></use></svg></div>
+        <div><strong>观点汇总</strong><span>ANNUAL OUTLOOK MATRIX</span></div>
+        <button class="icon-button sidebar-close" id="sidebarClose" aria-label="关闭导航"><svg class="icon"><use href="#i-close"></use></svg></button>
+      </div>
+      <div class="quick-nav">
+        <a class="quick-link" href="index.html"><svg class="icon"><use href="#i-left"></use></svg><span>返回报告库</span></a>
+        <button class="quick-link active" id="overviewButton"><svg class="icon"><use href="#i-home"></use></svg><span>品种总览</span><b id="allTagCount">0</b></button>
+      </div>
+      <div class="outlook-side-intro">原文要点摘录<br>跨机构方向与主题对照</div>
+      <div class="side-heading"><span>选择品种</span><span id="sideTagCount"></span></div>
+      <nav class="category-nav" id="categoryNav"></nav>
+      <div class="sidebar-foot"><span class="status-dot"></span>观点均可回溯原始 PDF</div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="mobileMenu" aria-label="打开导航"><svg class="icon"><use href="#i-menu"></use></svg></button>
+        <label class="global-search"><svg class="icon"><use href="#i-search"></use></svg><input id="tagSearch" type="search" placeholder="搜索品种、主题或机构…" autocomplete="off"><kbd>Ctrl K</kbd></label>
+        <a class="library-return" href="index.html"><svg class="icon"><use href="#i-book"></use></svg><span>报告库</span></a>
+      </header>
+
+      <div class="content-wrap outlook-wrap">
+        <section class="library-head outlook-head">
+          <div><div class="eyebrow">2026—2028 · INSTITUTIONAL OUTLOOKS</div><h1>机构观点，放在同一张表里。</h1><p>看共同关注，也看方向分歧；每个判断都能回到原始年报。</p></div>
+          <div class="library-stats"><div><strong id="statTags">—</strong><span>品种</span></div><div><strong id="statReports">—</strong><span>报告</span></div><div><strong id="statCompared">—</strong><span>多机构对照</span></div><div><strong id="statSplit">—</strong><span>方向分歧</span></div></div>
+        </section>
+
+        <section class="overview-panel" id="overviewPanel">
+          <div class="results-toolbar"><div class="results-title"><span>OUTLOOK MAP</span><h2>品种观点总览</h2><span class="result-count" id="overviewCount"></span></div><div class="direction-legend"><span class="stance-chip bullish">偏强</span><span class="stance-chip mixed">震荡 / 分化</span><span class="stance-chip bearish">偏弱</span></div></div>
+          <div class="outlook-grid" id="outlookGrid"></div>
+          <div class="empty-state" id="overviewEmpty" hidden><svg class="icon"><use href="#i-search"></use></svg><h3>没有找到匹配品种</h3><p>试试品种名称、主要矛盾或机构名称。</p></div>
+        </section>
+
+        <section class="tag-detail" id="tagDetail" hidden>
+          <button class="back-overview" id="backOverview"><svg class="icon"><use href="#i-left"></use></svg>全部品种</button>
+          <div id="detailContent"></div>
+        </section>
+        <footer class="page-footer">机构观点为原文要点摘录，方向与主题为规则归纳，仅供研究对照，具体结论以原 PDF 为准。</footer>
+      </div>
+    </main>
+  </div>
+  <script src="outlooks_data.js"></script>
+  <script src="outlooks.js"></script>
+</body>
+</html>
